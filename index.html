@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mic Check — A/B recorder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111213;color:#fafaf7;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;--muted:#acadaf}
+main{width:min(900px,92%);margin:auto;padding:6vh 0}
+header,section,.row,footer,.controls,button,.brand{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.7px;gap:10px}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.brand svg{color:#c3fa79;width:32px;height:32px;stroke-width:2.5}
+small,footer{color:var(--muted);font-size:13px}
+small{display:flex;align-items:center;gap:6px}
+small svg{width:15px}
+h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.05em;margin:8vh 0 10px;font-weight:600}
+p{color:var(--muted);line-height:1.5;margin:0 0 32px;font-size:16px}
+section{gap:16px}
+article{cursor:pointer;--ink:#c2f879;flex:1;min-width:0;background:#1c1d1f;border:1px solid #38393b;border-radius:21px;padding:22px;color:var(--ink)}
+article+article{cursor:pointer;--ink:#b9a3ff}
+article.active{border-color:var(--ink)}
+button,select{color:inherit;font:inherit;cursor:pointer;border:none;background:none}
+button{justify-content:center;gap:10px;padding:0;font-weight:600}
+button:disabled,select:disabled{cursor:default}
+button:hover:enabled{filter:brightness(1.12)}
+.listen{width:100%;justify-content:flex-start;font-size:19px;letter-spacing:-.4px;color:white}
+.badge{background:var(--ink);color:#171819;border-radius:10px;font-size:18px;padding:8px 12px}
+.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span{overflow-wrap:anywhere}
+.listen svg{flex-shrink:0;margin-left:auto;color:var(--ink);width:28px;height:28px}
+select{width:100%;font-size:14px;color:#c7c8ca;margin:17px 0 22px;text-overflow:ellipsis}
+.scope{background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),#141516;background-size:26px 26px;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:144px;display:block}
+article .row{margin-top:18px;font-size:13px;font-weight:500}
+kbd{display:inline-block;border:1px solid #ffffff30;border-radius:5px;padding:3px 7px;color:#cbccce;font:12px monospace}
+.controls{margin:20px 0;gap:22px;background:#1c1d1f;border:1px solid #343538;padding:20px;border-radius:20px}
+#record{background:#ff7066;color:#231313;height:50px;border-radius:30px;min-width:136px;font-size:16px}
+#record:before{content:'';background:currentColor;width:14px;height:14px;border-radius:100%}
+#record.stop:before{border-radius:3px}
+button:disabled:not(.listen){opacity:.35}
+#play{width:32px;height:40px}
+#play svg{fill:currentColor;stroke:none}
+#seek{min-width:0;flex:1;accent-color:white;height:5px;cursor:pointer}
+.matching{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:20px 5px 0}
+.matching label{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:500}
+#match{accent-color:#c2f879;width:18px;height:18px;margin:0;cursor:pointer}
+#levels{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+time{font:17px ui-monospace,monospace;letter-spacing:-.5px}
+footer{padding:0 6px;gap:12px;flex-wrap:wrap}
+#status{color:#ddd}
+#status.error{color:#ff9e94}
+@media(max-width:650px){section{display:block}article{padding:14px;margin-bottom:12px}canvas{height:78px}article .row{margin-top:10px}select{margin:10px 0}main{padding:20px 0}h1{margin-top:28px}p{margin-bottom:18px;font-size:14px}.controls{gap:10px;padding:12px;margin:12px 0}#record{min-width:104px;height:42px;font-size:14px}footer span+span{display:none}time{font-size:14px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32"><path d="M3 14v4m5-9v14M13 4v24m5-17v10m5-14v18m5-12v6"/></svg>Mic Check</div>
+<small><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local only</small></header>
+<h1>Compare your mics</h1>
+<p>Record both microphones at once. Switch between A and B as you listen.</p>
+<section></section>
+<div class="matching">
+<label><input type="checkbox" id="match" checked>Match loudness</label>
+<span id="levels" aria-live="polite"></span>
+</div>
+<div class="controls">
+<button id="record">Record</button>
+<button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z"/></svg></button>
+<input id="seek" type="range" aria-label="Playback position" min="0" max="1" value="0" step=".001" disabled>
+<time>00:00</time>
+</div>
+<footer><span role="status" id="status">Press Record to allow microphone access.</span><span><kbd>Space</kbd> Play / pause 　 <kbd>A</kbd> <kbd>B</kbd> Switch</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>
