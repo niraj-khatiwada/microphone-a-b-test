@@ -2,6 +2,8 @@
 
 Record two microphones at once, then switch between them mid-sentence. Both tracks share a playback timeline, so you can compare the same words, pauses, and background sounds without repeating a take.
 
+![Mic Check comparing MacBook Pro and external microphone waveforms with loudness matching enabled](docs/mic-check.jpg)
+
 **Your recording stays in the browser tab.** Starting a new take, refreshing the page, or closing the tab discards it. Each take lasts up to five minutes. There’s no upload or export.
 
 ## Run locally
@@ -29,7 +31,7 @@ Open [Mic Check](http://127.0.0.1:8734/) in your browser. Keep the terminal open
 
 ### Match loudness
 
-**Match loudness** is on by default. The app estimates perceived loudness across each take, giving less weight to quiet pauses. It lowers the louder track to match the quieter one and shows each adjustment in dB. For example, **A −6.0 dB · B 0.0 dB** means A is turned down by 6 dB and B is unchanged.
+**Match loudness** is on by default. The app estimates perceived loudness across each take, giving less weight to quiet pauses. It lowers the louder track to match the quieter one and shows each adjustment in dB. In the screenshot above, **A 0.0 dB · B −9.7 dB** means the external microphone is turned down by 9.7 dB and the MacBook microphone is unchanged.
 
 Toggle it off during playback to compare the original levels. The adjustment affects playback only. If either track is too quiet to measure, both play at their original levels.
 
